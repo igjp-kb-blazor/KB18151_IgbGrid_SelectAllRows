@@ -1,0 +1,42 @@
+<div style="max-width: 600px; margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px;">
+    <IgbGrid Data="_people"
+             @ref="grid"
+             PrimaryKey="@nameof(Person.Id)"
+             RowSelection=GridSelectionMode.Multiple
+             AutoGenerate="false">
+        <IgbColumn Field="@nameof(Person.Name)" Header="氏名"></IgbColumn>
+        <IgbColumn Field="@nameof(Person.Age)" Header="年齢" DataType="GridColumnDataType.Number"></IgbColumn>
+        <IgbColumn Field="@nameof(Person.JobTitle)" Header="職種"></IgbColumn>
+    </IgbGrid>
+    <div>
+        <IgbButton @onclick="SelectAllRows">すべての行の選択</IgbButton>
+    </div>
+</div>
+
+@code {
+    private IgbGrid? grid;
+    private int? selectedRowsCount = null;
+
+    private async Task SelectAllRows()
+    {
+        if (grid == null) return;
+        await grid.SelectAllRowsAsync(); // すべての行を選択します
+    }
+
+    public class Person
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public int Age { get; set; }
+        public string? JobTitle { get; set; }
+    }
+
+    private List<Person> _people = new()
+    {
+        new() { Id = 1, Name = "Bob", Age = 30, JobTitle = "Developer" },
+        new() { Id = 2, Name = "Alice", Age = 25, JobTitle = "Support" },
+        new() { Id = 3, Name = "John", Age = 40, JobTitle = "Manager" },
+        new() { Id = 4, Name = "Emily", Age = 35, JobTitle = "Marketing" },
+        new() { Id = 5, Name = "David", Age = 28, JobTitle = "Sales" }
+    };
+}
